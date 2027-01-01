@@ -1,0 +1,751 @@
+/* Full-page container */
+.app-shell {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Green header */
+.header {
+    background-color: var(--green);
+    color: var(--white);
+    padding: 10px 24px;
+}
+
+.header h1 {
+    margin: 8px 0;
+}
+
+.header p {
+    margin: 6px 0;
+}
+
+/* Two-column layout */
+.app-body {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 24px;
+
+    padding: 24px;
+}
+
+/* Common panel styling */
+.panel {
+    background-color: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Array input section */
+.array-input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.array-input .create-button {
+    background-color: var(--yellow);
+    color: var(--deep-green);
+    border: none;
+}
+
+.array-input .create-button:hover {
+    background-color: #D5A936;
+}
+
+.array-input .clear-button {
+    background-color: var(--white);
+    color: var(--deep-green);
+    border: 1px solid var(--sand);
+}
+
+.array-input .clear-button:hover {
+    background-color: var(--sage);
+}
+
+/* Input field */
+.array-input input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--sand);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+}
+
+/* Input focus state */
+.array-input input:focus {
+    border-color: var(--green);
+}
+
+/* Primary button */
+.array-input button {
+    padding: 12px 18px;
+    background-color: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Button hover state */
+.array-input button:hover {
+    background-color: var(--yellow);
+}
+
+.visualization-panel {
+    min-height: 300px;
+}
+
+.visualization-panel h2 {
+    color: var(--deep-green);
+}
+
+.array-container {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Default array element */
+.array-element {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-family: var(--font-code);
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 50px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+/* Active array element */
+.array-element.active {
+    background-color: var(--yellow);
+    color: var(--deep-green);
+}
+
+/* Completed array element */
+.array-element.completed {
+    background-color: var(--sage);
+    color: var(--deep-green);
+}
+
+/* Controls panel */
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+}
+
+.control-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Control buttons */
+.controls button {
+    padding: 10px 18px;
+    background-color: var(--beige);
+    color: var(--deep-green);
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover effect */
+.controls button:hover {
+    background-color: var(--blue);
+}
+
+/* Disabled appearance */
+.controls button:disabled {
+    background-color: var(--sand);
+    color: var(--deep-green);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Keyboard focus state */
+.controls button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+/* Pressed state */
+.controls button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Algorithm information panel */
+.algorithm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Headings */
+.algorithm-info h2,
+.algorithm-info h3 {
+    color: var(--deep-green);
+    font-family: var(--font-heading);
+    margin: 0;
+}
+
+/* Description */
+.algorithm-info p {
+    font-family: var(--font-description);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--deep-green);
+    margin: 0;
+}
+
+/* Complexity information layout */
+.algorithm-info dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 0;
+}
+
+/* Complexity labels */
+.algorithm-info dt {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--deep-green);
+}
+
+/* Complexity values */
+.algorithm-info dd {
+    font-family: var(--font-code);
+    font-weight: 600;
+    color: var(--green);
+    margin: 0;
+    text-align: right;
+}
+
+/* Sidebar panel */
+.sidebar {
+    background-color: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(38, 59, 48, 0.08);
+}
+
+/* Sidebar sections */
+.sidebar section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+/* Sidebar headings */
+.sidebar h3 {
+    color: var(--deep-green);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Remove default list styling */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Sidebar list items */
+.sidebar li {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--deep-green);
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover effect */
+.sidebar li:hover {
+    background-color: var(--sage);
+}
+
+/* Workspace layout */
+.workspace {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Controls and Algorithm Information */
+.workspace-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Tablet responsiveness */
+@media (max-width: 900px) {
+    .app-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .app-body {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .workspace-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .sidebar {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 16px;
+    }
+}
+
+
+/* Individual array cell */
+.array-cell {
+    width: 74px;
+    min-width: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Array index label */
+.index-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #888888;
+    text-align: center;
+}
+
+/* Empty visualization state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    text-align: center;
+}
+/* Sidebar category buttons */
+.sidebar-category {
+    width: 100%;
+    padding: 10px 18px;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+
+    color: var(--deep-green);
+    font: inherit;
+    font-weight: 500;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Algorithm option buttons */
+.algorithm-options button {
+    width: 100%;
+    padding: 8px 18px;
+
+    background: none;
+    border: none;
+    border-radius: 6px;
+
+    color: var(--deep-green);
+    font: inherit;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Hover effect */
+.sidebar-category:hover,
+.algorithm-options button:hover {
+    background-color: var(--sage);
+}
+
+/* Selected algorithm */
+.selected-algorithm {
+    background-color: var(--yellow) !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+}
+
+/* Keyboard accessibility */
+.sidebar-category:focus-visible,
+.algorithm-options button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+
+
+/* ============================= */
+/* MERGE SORT */
+/* ============================= */
+
+/* Left subarray */
+.array-element.merge-left {
+    background-color: #BDBDBD;
+    color: var(--deep-green);
+}
+
+/* Right subarray */
+.array-element.merge-right {
+    background-color: #D8C3A5;
+    color: var(--deep-green);
+}
+
+/* Currently comparing */
+.array-element.active {
+    background-color: var(--yellow);
+    color: var(--deep-green);
+}
+
+/* Merged range */
+.array-element.merge-range {
+    background-color: var(--sage);
+    color: var(--deep-green);
+    border: 2px solid var(--green);
+}
+
+
+/* ============================= */
+/* QUICK SORT */
+/* ============================= */
+
+/* Pivot element */
+.array-element.quick-pivot {
+    background-color: var(--yellow);
+    color: var(--deep-green);
+    border: 2px solid #B58B22;
+}
+
+/* Elements being swapped */
+.array-element.quick-swap {
+    background-color: #D95D50;
+    color: var(--white);
+    border: 2px solid #B94338;
+}
+
+/* Pivot in its correct position */
+.array-element.quick-sorted {
+    background-color: var(--sage);
+    color: var(--deep-green);
+    border: 2px solid var(--green);
+}
+.learn-more-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.learn-more-link:hover {
+    text-decoration: underline;
+}
+
+/* Searching Visualizer */
+
+.array-element.found {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+
+.success-message {
+    color: #4CAF50;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: #315C46;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 100%;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
+.sidebar-collapsed {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100dvh;
+        z-index: 1001;
+        background: #F3EFE5;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.mobile-menu-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+    }
+
+    .sidebar-collapsed {
+        display: block;
+        transform: translateX(-100%);
+    }
+
+    .app-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* SIDEBAR CLOSE BUTTON */
+
+.sidebar-close {
+    display: block;
+
+    /* Position */
+    margin-left: auto;
+    margin-right: 12px;
+    margin-top: 12px;
+    margin-bottom: 15px;
+
+    /* Size */
+    width: 35px;
+    height: 35px;
+
+    /* Appearance */
+    background-color: #315C46;
+    color: white;
+    border: none;
+    border-radius: 6px;
+
+    /* X symbol */
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1;
+
+    /* Interaction */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* HOVER EFFECT */
+
+.sidebar-close:hover {
+    background-color: #263B30;
+}
+
+
+/* ARRAY ELEMENTS */
+
+.move-zeroes-element {
+    min-width: 45px;
+    padding: 12px;
+    text-align: center;
+    background: #D8CDBB;
+    color: #263B30;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+
+/* POINTER ELEMENT COLOURS */
+
+.slow-pointer-element {
+    background: #527DAA;
+    color: white;
+}
+
+.fast-pointer-element {
+    background: #E9BD48;
+    color: #263B30;
+}
+
+.both-pointer-element {
+    background: #315C46;
+    color: white;
+}
+
+
+/* ACTIVE ELEMENT BORDER */
+
+.active-element {
+    border: 2px solid #263B30;
+}
+
+
+/* COMPLETED STATE */
+
+.completed-element:not(.slow-pointer-element):not(.fast-pointer-element):not(.both-pointer-element) {
+    background: #DCE7D9;
+    color: #263B30;
+}
+
+
+/* POINTER TRACK */
+
+/* Reuses ArrayDisplay's container and cell alignment */
+
+/* POINTER TRACK */
+
+.pointer-track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.pointer-position {
+    width: 74px;
+    min-width: 74px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pointer-labels {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+
+/* POINTER LABELS */
+
+.slow-pointer-label,
+.fast-pointer-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.slow-pointer-label {
+    background: #527DAA;
+    color: white;
+}
+
+.fast-pointer-label {
+    background: #E9BD48;
+    color: #263B30;
+}
+
+
+/* PSEUDOCODE */
+
+.two-pointer-pseudocode {
+    padding: 15px;
+    background: #263B30;
+    color: white;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.two-pointer-pseudocode pre {
+    margin: 0;
+}
+
+.pseudocode-line {
+    padding: 8px;
+    border-radius: 4px;
+    white-space: pre;
+}
+
+.active-pseudocode-line {
+    background: #E9BD48;
+    color: #263B30;
+    font-weight: bold;
+}
+
+.line-number {
+    display: inline-block;
+    width: 30px;
+    opacity: 0.7;
+}

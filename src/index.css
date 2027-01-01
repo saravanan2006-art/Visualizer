@@ -1,0 +1,55 @@
+
+/* Global Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Color Palette */
+:root {
+    --font-brand: 'Josefin Sans', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --font-description: 'Roboto Slab', serif;
+    --font-code: 'JetBrains Mono', monospace;
+    --beige: #F3EFE5;
+    --green: #315C46;
+    --deep-green: #263B30;
+    --white: #FFFFFF;
+    --yellow: #E9BD48;
+    --red: #D95D50;
+    --blue: #527DAA;
+    --sage: #DCE7D9;
+    --sand: #D8CDBB;
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: var(--font-body);
+
+    background-color: var(--beige);
+    color: var(--deep-green);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+}
+
+.header h1 {
+    font-family: var(--font-brand);
+}
+
+code,
+pre {
+    font-family: var(--font-code);
+}
